@@ -115,13 +115,13 @@ footer{color:var(--on-night); opacity:.6; text-align:center; font-size:15px; mar
 <main class="wrap">
   <header class="head">
     <h1>12월의 은혜</h1>
-    <p>하루에 하나씩, 질문에 답할 때마다<br>트리 장식에 불이 켜져요.</p>
+    <p>하루에 하나씩, 질문에 답할 때마다<br>트리 장식에 불이 켜져요</p>
   </header>
   <section class="card">
     <p class="count">내가 밝힌 장식 <b id="litN">0</b> / 31</p>
     <div class="bar"><i id="litBar"></i></div>
     <div class="tree" id="tree"><img src="images/tree.webp" alt="십자가가 달린 크리스마스트리 그림"></div>
-    <p class="note">장식을 누르면 질문이 열려요.</p>
+    <p class="note">장식을 누르면 질문이 열려요</p>
     <div class="status" id="status" role="status" hidden></div>
   </section>
   <footer>질문 출처: 러브그로우레터 크리스천 연말 회고 질문 31가지</footer>
@@ -361,7 +361,7 @@ const QUESTIONS = [
     $("sAnsH").textContent = list.length ? "친구들의 답 " + list.length + "개" : "";
     if (!list.length) {
       const li = el("li","empty"); const im = el("img"); im.src = WREATH; im.alt = "";
-      li.append(im, document.createTextNode("아직 아무도 답하지 않았어요. 첫 번째로 마음을 나눠 주세요.")); ul.append(li); return;
+      li.append(im, document.createTextNode("아직 아무도 답하지 않았어요. 첫 번째로 마음을 나눠 주세요")); ul.append(li); return;
     }
     for (const a of list) {
       const li = el("li", a.id === fresh ? "new" : "");
