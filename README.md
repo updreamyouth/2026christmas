@@ -22,36 +22,3 @@ images/                트리, 리스, 마구간, 집 그림
 icons/                 홈 화면과 브라우저 탭 아이콘
 ```
 
-답은 구글 스프레드시트에 저장돼요. 화면(GitHub Pages)이 스프레드시트에 붙은 **Google Apps Script 웹 앱**에 답을 보내고 받아 와요.
-
-```
-GitHub Pages (index.html)  ⇄  Apps Script 웹 앱  ⇄  구글 스프레드시트 (Reflections 시트)
-```
-
-Apps Script 코드(`Code.gs`)는 이 레포가 아니라 스프레드시트의 **확장 프로그램 → Apps Script**에 들어 있어요.
-
-## 고치고 싶을 때
-
-| 바꾸고 싶은 것 | 어디서 |
-| --- | --- |
-| 질문 문구 | `index.html`의 `QUESTIONS` 목록 (위에서부터 1일~31일) |
-| Apps Script 주소 | `index.html`의 `API_URL` |
-| 페이지 제목, 안내 문구 | `index.html`의 `<header>` 부분 |
-| 글꼴 | `index.html` 위쪽 `@font-face`와 `--hand` |
-| 홈 화면 이름 | `manifest.webmanifest`의 `name`, `index.html`의 `apple-mobile-web-app-title` |
-
-`index.html`을 GitHub에서 연필 아이콘으로 고치고 커밋하면 1~2분 뒤 사이트에 반영돼요.
-
-Apps Script 코드를 고쳤다면 **배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포**를 해야 반영돼요. 새 배포를 만들면 주소가 바뀌니 기존 배포를 수정해 주세요.
-
-## 답 관리
-
-- 모든 답은 스프레드시트의 `Reflections` 시트에 한 줄씩 쌓여요(`id`, `day`, `body`, `author`, `ts`).
-- 지우고 싶은 답은 시트에서 그 행을 삭제하면 돼요.
-- 로그인 없이 링크를 아는 사람은 누구나 답을 남길 수 있어요.
-
-## 만든 재료
-
-- 질문: 러브그로우레터 「크리스천을 위한 연말 회고 질문 31가지」
-- 글꼴: 온글잎 박다현체 ([눈누](https://noonnu.cc) 웹폰트)
-- 그림: Gemini로 생성한 일러스트
