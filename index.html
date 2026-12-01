@@ -46,6 +46,11 @@ button{cursor:pointer}
 .head h1{font-size:38px; line-height:1.2; margin:0; font-weight:400}
 .head p{margin:6px 0 0; opacity:.85; word-break:keep-all}
 .card{background:var(--paper); border-radius:6px; box-shadow:0 14px 34px rgba(0,0,0,.3); padding:16px 14px 18px; text-align:center}
+.me{display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px; font-size:18px}
+.me input{width:9em; border:0; border-bottom:1px solid var(--line); background:transparent; padding:2px 4px; text-align:center; font-size:19px}
+.me button{border:1px solid var(--ribbon); background:transparent; color:var(--ribbon); border-radius:999px; padding:1px 12px; font-size:16px}
+.me .hint{width:100%; color:var(--soft); font-size:15px; margin:0; word-break:keep-all}
+.me b{font-weight:400; color:var(--ribbon); font-size:22px}
 .count{font-size:21px; margin:0 0 4px}
 .count b{color:var(--ribbon); font-size:28px; font-weight:400}
 .bar{height:8px; border-radius:999px; background:var(--paper-2); overflow:hidden; margin:0 auto 10px; max-width:280px}
@@ -118,6 +123,7 @@ footer{color:var(--on-night); opacity:.6; text-align:center; font-size:15px; mar
     <p>하루에 하나씩, 질문에 답할 때마다<br>트리 장식에 불이 켜져요</p>
   </header>
   <section class="card">
+    <div class="me" id="me"></div>
     <p class="count">내가 밝힌 장식 <b id="litN">0</b> / 31</p>
     <div class="bar"><i id="litBar"></i></div>
     <div class="tree" id="tree"><img src="images/tree.webp" alt="십자가가 달린 크리스마스트리 그림"></div>
@@ -204,7 +210,36 @@ const QUESTIONS = [
 
   let openDay = localOpenDay();
   let answers = [], loaded = false, loadErr = null;
+  // 이 기기에서 답한 날 (이름 없이 남긴 답 포함)
   const mine = new Set(JSON.parse(store.get("advent-mine") || "[]"));
+  // 내 이름: 적어 두면 어디서 열어도 그 이름으로 남긴 답의 장식에 불이 켜져요
+  let myName = store.get("advent-nick") || "";
+  const norm = v => String(v || "").replace(/\s+/g, "").toLowerCase();
+  function litDays(){
+    const set = new Set([...mine].filter(d => d >= 1 && d <= 31));
+    const me = norm(myName);
+    if (me) for (const a of answers) if (norm(a.author) === me) set.add(a.day);
+    return set;
+  }
+  function renderMe(editing){
+    const box = $("me"); box.replaceChildren();
+    if (myName && !editing) {
+      const n = el("span"); n.append(el("b",null,myName), document.createTextNode("님의 트리"));
+      const b = el("button",null,"이름 바꾸기"); b.type = "button"; b.onclick = () => renderMe(true);
+      box.append(n, b); return;
+    }
+    const f = el("form"); f.style.display = "contents";
+    const inp = el("input"); inp.type = "text"; inp.maxLength = 20; inp.placeholder = "내 이름"; inp.value = myName; inp.setAttribute("aria-label","내 이름");
+    const b = el("button",null,"저장"); b.type = "submit";
+    f.append(inp, b);
+    f.onsubmit = e => {
+      e.preventDefault();
+      myName = inp.value.trim().slice(0,20); store.set("advent-nick", myName);
+      renderMe(); renderTree();
+    };
+    box.append(f, el("p","hint","답할 때 쓰는 이름을 적어 두면, 어디서 열어도 내 장식에 불이 켜져요."));
+    if (editing) inp.focus();
+  }
 
   function ago(ts){ const s=Math.max(0,(Date.now()-ts)/1000); if(s<60) return "방금"; if(s<3600) return Math.floor(s/60)+"분 전"; if(s<86400) return Math.floor(s/3600)+"시간 전"; return Math.floor(s/86400)+"일 전"; }
   function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("on"),1800); }
@@ -288,21 +323,20 @@ const QUESTIONS = [
   }
   function renderTree(){
     const t = $("tree"); t.querySelectorAll(".orn").forEach(o => o.remove());
-    const today = todayDay();
+    const today = todayDay(), lit = litDays();
     TREE_POS.forEach(([x,y], i) => {
-      const d = i + 1, avail = d <= openDay, state = !avail ? "locked" : mine.has(d) ? "lit" : "avail";
+      const d = i + 1, avail = d <= openDay, state = !avail ? "locked" : lit.has(d) ? "lit" : "avail";
       const b = el("button","orn " + state + (d === today ? " today" : ""));
       b.type = "button"; b.style.left = x + "%"; b.style.top = y + "%";
       b.innerHTML = ornamentSVG(state, d);
       b.append(el("span",null,String(d)));
       const n = loaded && avail ? answers.filter(a => a.day === d).length : 0;
-      b.setAttribute("aria-label","12월 " + d + "일" + (!avail ? ", " + lockedMsg(d) : (mine.has(d) ? ", 내가 답함" : "") + (n ? ", 답 " + n + "개" : "")));
+      b.setAttribute("aria-label","12월 " + d + "일" + (!avail ? ", " + lockedMsg(d) : (lit.has(d) ? ", 내가 답함" : "") + (n ? ", 답 " + n + "개" : "")));
       b.onclick = () => avail ? openSheet(d) : toast(lockedMsg(d));
       t.append(b);
     });
-    const lit = [...mine].filter(d => d >= 1 && d <= 31).length;
-    $("litN").textContent = lit;
-    $("litBar").style.width = (lit / 31 * 100) + "%";
+    $("litN").textContent = lit.size;
+    $("litBar").style.width = (lit.size / 31 * 100) + "%";
   }
 
   /* ---------- 답 쓰기 시트 ---------- */
@@ -331,7 +365,7 @@ const QUESTIONS = [
     const f = el("form","form");
     const ta = el("textarea"); ta.required = true; ta.maxLength = 1000; ta.placeholder = "내 마음을 적어 보세요"; ta.setAttribute("aria-label","나의 답");
     const opts = el("div","opts");
-    const nick = el("input"); nick.type = "text"; nick.placeholder = "내 이름"; nick.maxLength = 20; nick.value = store.get("advent-nick") || ""; nick.setAttribute("aria-label","내 이름");
+    const nick = el("input"); nick.type = "text"; nick.placeholder = "내 이름"; nick.maxLength = 20; nick.value = myName; nick.setAttribute("aria-label","내 이름");
     const lab = el("label"), anon = el("input"); anon.type = "checkbox"; lab.append(anon, document.createTextNode("이름 없이"));
     anon.onchange = () => nick.disabled = anon.checked;
     const send = el("button","send","답 남기기"); send.type = "submit";
@@ -340,7 +374,7 @@ const QUESTIONS = [
       e.preventDefault();
       const body = ta.value.trim(); if (!body) return;
       const author = anon.checked ? "" : nick.value.trim();
-      if (!anon.checked) store.set("advent-nick", author);
+      if (!anon.checked && author) { myName = author; store.set("advent-nick", author); renderMe(); }
       send.disabled = true; send.textContent = "남기는 중…"; $("sStatus").hidden = true;
       try {
         const r = await api("POST", { action: "answer", day: d, body, author });
@@ -371,7 +405,7 @@ const QUESTIONS = [
   }
 
   /* ---------- 시작 ---------- */
-  renderTree();
+  renderMe(); renderTree();
   const m = location.hash.match(/^#d(\d{1,2})$/);
   if (m && +m[1] >= 1 && +m[1] <= 31) openSheet(+m[1]);
   load();
