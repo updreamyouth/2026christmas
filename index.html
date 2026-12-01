@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12월의 은혜 · 2026 연말 회고 질문 31</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
+/* 온글잎 박다현체 (눈누 웹폰트) */
+@font-face{
+  font-family:"OngleipParkDahyeon";
+  src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2") format("woff2");
+  font-weight:normal; font-display:swap;
+}
 :root{
-  --hand:"Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --hand:"OngleipParkDahyeon","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --paper:#F1EDE6;
   --ink:#1E1A18;
   --soft:#8A817A;
@@ -22,6 +26,7 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
+body,button,input,textarea{font-synthesis:none}
 html,body{height:100%}
 body{
   margin:0; background:var(--page); color:var(--ink);
@@ -49,13 +54,13 @@ button{cursor:pointer}
 /* 오른쪽 위 표시 */
 .brand{
   position:absolute; top:3.6cqw; right:15.5cqw; z-index:5; color:#fff;
-  font-family:var(--hand); font-weight:400; font-size:3.4cqw; letter-spacing:-.02em;
+  font-family:var(--hand); font-weight:400; font-size:4.2cqw;
   text-shadow:0 1px 6px rgba(0,0,0,.35); pointer-events:none; font-weight:700;
 }
 .badge{
   position:absolute; top:2.8cqw; right:2.4cqw; z-index:6;
   background:rgba(60,48,44,.82); color:#fff; border-radius:999px;
-  padding:1.2cqw 2.6cqw; font-family:var(--hand); font-size:3cqw; font-weight:400;
+  padding:1.2cqw 2.6cqw; font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; font-size:3cqw; font-weight:400;
 }
 .arrow{
   position:absolute; top:50%; z-index:6; transform:translateY(-50%);
@@ -79,12 +84,12 @@ button{cursor:pointer}
 .entries::-webkit-scrollbar{display:none}
 .entry{
   display:block; width:100%; text-align:left; background:none; border:0; padding:0;
-  font-size:3.3cqw; line-height:1.36; color:var(--ink); word-break:keep-all;
+  font-size:3.6cqw; line-height:1.28; color:var(--ink); word-break:keep-all;
 }
-.entry .d{display:block; font-weight:800}
+.entry .d{display:block; font-weight:400; font-size:1.08em; color:var(--ribbon)}
 .entry .q{display:block; font-weight:400}
 .entry .tag{
-  font-family:var(--hand); font-weight:400; font-size:2.3cqw; color:var(--soft);
+  font-family:var(--hand); font-weight:400; font-size:2.8cqw; color:var(--soft);
   margin-left:1.6cqw; vertical-align:.25em;
 }
 .entry .tag.mine{color:var(--ribbon)}
@@ -96,17 +101,17 @@ button{cursor:pointer}
 .art{display:block; mix-blend-mode:multiply; pointer-events:none; user-select:none}
 .art-tree{position:absolute; left:50%; top:9cqw; height:74cqw; transform:translateX(-50%)}
 .cover-text{position:absolute; left:8cqw; right:8cqw; bottom:9cqw; text-align:center}
-.cover-text h1{font-weight:800; font-size:6.6cqw; line-height:1.3; margin:0 0 2.4cqw; word-break:keep-all}
-.cover-text p{font-size:3.3cqw; line-height:1.6; margin:0; color:#4A403B; word-break:keep-all}
-.cover-text .hint{font-size:2.8cqw; color:var(--soft); margin-top:3cqw}
+.cover-text h1{font-weight:400; font-size:7.6cqw; line-height:1.3; margin:0 0 2.4cqw; word-break:keep-all}
+.cover-text p{font-size:4cqw; line-height:1.6; margin:0; color:#4A403B; word-break:keep-all}
+.cover-text .hint{font-size:3.4cqw; color:var(--soft); margin-top:3cqw}
 .art-house{position:absolute; left:50%; top:10cqw; height:64cqw; transform:translateX(-50%)}
 .closing{
   position:absolute; left:8cqw; right:8cqw; bottom:17cqw; text-align:center; color:var(--ink);
-  font-weight:800; font-size:5.4cqw; line-height:1.5; margin:0; word-break:keep-all;
+  font-weight:400; font-size:6.2cqw; line-height:1.5; margin:0; word-break:keep-all;
 }
 .sign{
   position:absolute; left:0; right:0; bottom:7cqw; text-align:center; color:var(--ribbon);
-  font-weight:700; font-size:3.4cqw;
+  font-weight:700; font-size:4.2cqw;
 }
 .art-card{position:absolute; left:50%; bottom:3cqw; width:23cqw; transform:translateX(-50%); z-index:0}
 .card .entries{position:relative; z-index:1}
@@ -122,10 +127,10 @@ button{cursor:pointer}
 .sheet-scroll{flex:1; overflow-y:auto; padding:0 5cqw 4cqw 4.2cqw; overscroll-behavior:contain}
 .back{
   position:absolute; top:3cqw; left:3.2cqw; z-index:3; background:none; border:0;
-  font-family:var(--hand); font-size:2.9cqw; color:var(--soft); padding:1cqw;
+  font-family:var(--hand); font-size:3.6cqw; color:var(--soft); padding:1cqw;
 }
-.s-date{font-weight:800; font-size:4cqw; margin:0}
-.s-q{font-weight:400; font-size:4.6cqw; line-height:1.45; margin:1cqw 0 4cqw; word-break:keep-all}
+.s-date{font-weight:400; font-size:4.6cqw; margin:0; color:var(--ribbon)}
+.s-q{font-weight:400; font-size:5.3cqw; line-height:1.45; margin:1cqw 0 4cqw; word-break:keep-all}
 .form textarea{
   width:100%; min-height:22cqw; resize:vertical; border:1px solid #D9D1C5; background:#FBF9F5;
   padding:2.4cqw; font-size:max(16px,3.2cqw); line-height:1.6; border-radius:0;
@@ -135,7 +140,7 @@ button{cursor:pointer}
   flex:1 1 30cqw; min-width:0; border:0; border-bottom:1px solid #CFC6B9; background:transparent;
   padding:1cqw 0; font-size:max(16px,3cqw);
 }
-.opts label{font-size:max(13px,2.8cqw); color:var(--soft); display:flex; gap:1cqw; align-items:center}
+.opts label{font-size:max(15px,3.3cqw); color:var(--soft); display:flex; gap:1cqw; align-items:center}
 .send{
   margin-left:auto; border:0; background:var(--ribbon); color:#FFF6F0;
   padding:1.8cqw 4cqw; font-size:max(14px,3cqw); font-weight:700; font-family:var(--hand);
@@ -145,11 +150,11 @@ button{cursor:pointer}
 .status{font-family:var(--hand); font-size:max(13px,2.8cqw); color:#8E2A2E; margin:2cqw 0 0}
 .status[hidden]{display:none}
 .status button{background:none; border:0; text-decoration:underline; color:inherit; padding:0 0 0 1cqw}
-.ans-h{font-family:var(--hand); font-weight:400; font-size:max(13px,2.8cqw); color:var(--soft); margin:6cqw 0 1cqw}
+.ans-h{font-family:var(--hand); font-weight:400; font-size:max(15px,3.4cqw); color:var(--soft); margin:6cqw 0 1cqw}
 .answers{list-style:none; margin:0; padding:0}
 .answers li{border-top:1px solid #DED6CA; padding:3cqw 0}
-.answers p{margin:0; font-size:max(15px,3.3cqw); line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere}
-.meta{font-family:var(--hand); font-size:max(12px,2.5cqw); color:var(--soft); margin-top:1cqw}
+.answers p{margin:0; font-size:max(17px,3.9cqw); line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere}
+.meta{font-family:var(--hand); font-size:max(14px,3cqw); color:var(--soft); margin-top:1cqw}
 .new{animation:glow 1.4s ease-out}
 @keyframes glow{from{background:rgba(176,71,74,.18)}to{background:transparent}}
 @media (prefers-reduced-motion:reduce){.new{animation:none} .track{scroll-behavior:auto}}
@@ -387,7 +392,7 @@ const PAGES = [
         const t = el("div","cover-text");
         const h = el("h1"); h.append("2026 연말 회고 질문 31");
         t.append(h,
-          el("p",null,"12월 한 달, 하루에 하나씩 하나님과 함께한 한 해를 돌아봐요."),
+(() => { const t = el("p",null,"12월 한 달, 하루에 하나씩"); t.append(document.createElement("br"), "하나님과 함께한 한 해를 돌아봐요."); return t; })(),
           el("p","hint","옆으로 넘겨서 시작하기"));
         s.append(img(p.art,"art-tree","십자가가 달린 크리스마스트리 그림"), t);
       } else if (p.kind === "closing") {
