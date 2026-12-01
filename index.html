@@ -237,7 +237,7 @@ const QUESTIONS = [
       myName = inp.value.trim().slice(0,20); store.set("advent-nick", myName);
       renderMe(); renderTree();
     };
-    box.append(f, el("p","hint","답할 때 쓰는 이름을 적어 두면, 어디서 열어도 내 장식에 불이 켜져요."));
+    box.append(f, el("p","hint","이름을 적어 두면 어디서 열어도 내 장식에 불이 켜져요"));
     if (editing) inp.focus();
   }
 
